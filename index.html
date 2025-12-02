@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灵感岛 - 灵感实现社交平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/logo.png" type="image/png">
+</head>
+
+<body>
+    <!-- 登录页面 -->
+    <div id="login-page" class="page active">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-lightbulb"></i>
+                    <h1>灵感岛</h1>
+                </div>
+                <p class="tagline">捕捉灵感，实现梦想</p>
+            </div>
+
+            <div class="login-form">
+                <h2>欢迎回来</h2>
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="用户名或邮箱" autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="密码" autocomplete="current-password">
+                    <i class="fas fa-eye toggle-password" onclick="togglePassword()"></i>
+                </div>
+
+                <div class="remember-forgot">
+                    <label>
+                        <input type="checkbox" id="remember-me">
+                        <span>记住我</span>
+                    </label>
+                    <a href="#" class="forgot-link">忘记密码?</a>
+                </div>
+
+                <button class="login-btn" onclick="login()">登录</button>
+
+                <div class="divider">
+                    <span>或</span>
+                </div>
+
+                <div class="social-login">
+                    <button class="social-btn google">
+                        <i class="fab fa-google"></i>
+                        Google登录
+                    </button>
+                    <button class="social-btn wechat">
+                        <i class="fab fa-weixin"></i>
+                        微信登录
+                    </button>
+                </div>
+
+                <p class="signup-link">
+                    还没有账户? <a href="#" onclick="showSignup()">立即注册</a>
+                </p>
+            </div>
+
+            <div class="login-footer">
+                <p>© 2025 灵感岛 - 广东财经大学软件工程课程小组</p>
+            </div>
+        </div>
+
+        <!-- 注册弹窗 -->
+        <div id="signup-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>创建账户</h2>
+                    <i class="fas fa-times close-modal" onclick="closeSignup()"></i>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="signup-username" placeholder="用户名">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="signup-email" placeholder="邮箱">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="signup-password" placeholder="密码">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="signup-confirm-password" placeholder="确认密码">
+                    </div>
+                    <button class="signup-btn" onclick="signup()">注册</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主应用页面 -->
+    <div id="app-page" class="page">
+        <!-- 顶部导航栏 -->
+        <nav class="navbar">
+            <div class="nav-left">
+                <div class="logo" onclick="goToHome()">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>灵感岛</span>
+                </div>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="搜索灵感、用户或标签...">
+                </div>
+            </div>
+
+            <div class="nav-center">
+                <button class="nav-btn active" onclick="switchTab('home')">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </button>
+                <button class="nav-btn" onclick="switchTab('explore')">
+                    <i class="fas fa-compass"></i>
+                    <span>探索</span>
+                </button>
+                <button class="nav-btn" onclick="openCreateNote()">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>创造</span>
+                </button>
+                <button class="nav-btn" onclick="switchTab('ai-assistant')" id="ai-assistant-btn">
+                    <i class="fas fa-robot"></i>
+                    <span>AI助手</span>
+                </button>
+                <button class="nav-btn" onclick="switchTab('notifications')">
+                    <i class="fas fa-bell"></i>
+                    <span>通知</span>
+                    <span class="badge">3</span>
+                </button>
+            </div>
+
+            <div class="nav-right">
+                <div class="user-menu" onclick="toggleUserMenu()">
+                    <img src="images/default-avatar.jpg" alt="用户头像" class="user-avatar">
+                    <span id="current-username">吴紫莹</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="user-dropdown" id="user-dropdown">
+                    <a href="#" onclick="switchTab('profile')"><i class="fas fa-user"></i>个人资料</a>
+                    <a href="#" onclick="switchTab('my-notes')"><i class="fas fa-sticky-note"></i>我的笔记</a>
+                    <a href="#" onclick="switchTab('saved')"><i class="fas fa-bookmark"></i>收藏</a>
+                    <a href="#" onclick="switchTab('settings')"><i class="fas fa-cog"></i>设置</a>
+                    <div class="divider"></div>
+                    <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i>退出登录</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 左侧边栏 -->
+            <aside class="sidebar-left">
+                <div class="user-card">
+                    <img src="images/default-avatar.jpg" alt="用户头像" class="profile-avatar" onclick="switchTab('profile')">
+                    <h3 id="sidebar-username">吴紫莹</h3>
+                    <p class="user-bio">热爱生活，追逐灵感</p>
+
+                    <div class="user-stats">
+                        <div class="stat">
+                            <strong>128</strong>
+                            <span>笔记</span>
+                        </div>
+                        <div class="stat">
+                            <strong>456</strong>
+                            <span>关注</span>
+                        </div>
+                        <div class="stat">
+                            <strong>2.3k</strong>
+                            <span>粉丝</span>
+                        </div>
+                    </div>
+
+                    <button class="edit-profile-btn" onclick="switchTab('profile')">
+                        <i class="fas fa-edit"></i> 编辑资料
+                    </button>
+                </div>
+
+                <div class="trending-tags">
+                    <h4>热门标签</h4>
+                    <div class="tags">
+                        <span class="tag" onclick="searchByTag('设计灵感')">#设计灵感</span>
+                        <span class="tag" onclick="searchByTag('编程学习')">#编程学习</span>
+                        <span class="tag" onclick="searchByTag('旅行计划')">#旅行计划</span>
+                        <span class="tag" onclick="searchByTag('健身打卡')">#健身打卡</span>
+                        <span class="tag" onclick="searchByTag('阅读笔记')">#阅读笔记</span>
+                        <span class="tag" onclick="searchByTag('美食创作')">#美食创作</span>
+                    </div>
+                </div>
+
+                <div class="inspiration-quote">
+                    <i class="fas fa-quote-left"></i>
+                    <p>每一个伟大的想法都始于一个简单的灵感</p>
+                    <i class="fas fa-quote-right"></i>
+                </div>
+            </aside>
+
+            <!-- 中心内容区 -->
+            <div class="content-center">
+                <!-- 动态内容区域，根据当前标签切换 -->
+                <div id="home-tab" class="content-tab active">
+                    <!-- 动态内容会通过JavaScript加载 -->
+                </div>
+
+                <div id="explore-tab" class="content-tab">
+                    <!-- 探索页面内容 -->
+                </div>
+
+                <div id="ai-assistant-tab" class="content-tab">
+                    <!-- AI助手页面 -->
+                </div>
+
+                <div id="notifications-tab" class="content-tab">
+                    <!-- 通知页面 -->
+                </div>
+
+                <div id="profile-tab" class="content-tab">
+                    <!-- 个人资料页面 -->
+                </div>
+
+                <div id="my-notes-tab" class="content-tab">
+                    <!-- 我的笔记页面 -->
+                </div>
+
+                <div id="saved-tab" class="content-tab">
+                    <!-- 收藏页面 -->
+                </div>
+
+                <div id="settings-tab" class="content-tab">
+                    <!-- 设置页面 -->
+                </div>
+            </div>
+
+            <!-- 右侧边栏 -->
+            <aside class="sidebar-right">
+                <div class="create-note-card">
+                    <h4>快速创建笔记</h4>
+                    <button class="create-text-btn" onclick="openCreateNote('text')">
+                        <i class="fas fa-font"></i> 文字笔记
+                    </button>
+                    <button class="create-image-btn" onclick="openCreateNote('image')">
+                        <i class="fas fa-image"></i> 图片笔记
+                    </button>
+                </div>
+
+                <div class="suggested-users">
+                    <h4>推荐关注</h4>
+                    <div class="user-suggestion">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="用户">
+                        <div class="user-info">
+                            <strong>张设计师</strong>
+                            <span>平面设计师</span>
+                        </div>
+                        <button class="follow-btn" onclick="toggleFollow(this)">关注</button>
+                    </div>
+                    <div class="user-suggestion">
+                        <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="用户">
+                        <div class="user-info">
+                            <strong>李程序员</strong>
+                            <span>全栈开发者</span>
+                        </div>
+                        <button class="follow-btn" onclick="toggleFollow(this)">关注</button>
+                    </div>
+                    <div class="user-suggestion">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="用户">
+                        <div class="user-info">
+                            <strong>王旅行家</strong>
+                            <span>旅行博主</span>
+                        </div>
+                        <button class="follow-btn" onclick="toggleFollow(this)">关注</button>
+                    </div>
+                </div>
+
+                <div class="recent-activities">
+                    <h4>近期活动</h4>
+                    <div class="activity">
+                        <i class="fas fa-heart activity-icon liked"></i>
+                        <p><strong>张设计师</strong> 喜欢了你的笔记</p>
+                        <span class="time">2小时前</span>
+                    </div>
+                    <div class="activity">
+                        <i class="fas fa-comment activity-icon commented"></i>
+                        <p><strong>李程序员</strong> 评论了你的笔记</p>
+                        <span class="time">5小时前</span>
+                    </div>
+                    <div class="activity">
+                        <i class="fas fa-user-plus activity-icon followed"></i>
+                        <p><strong>新用户</strong> 关注了你</p>
+                        <span class="time">1天前</span>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- 创建笔记模态框 -->
+        <div id="create-note-modal" class="modal">
+            <div class="modal-content note-modal">
+                <div class="modal-header">
+                    <h2>创造灵感笔记</h2>
+                    <div class="modal-actions">
+                        <button class="btn-secondary" onclick="saveAsDraft()">存草稿</button>
+                        <i class="fas fa-times close-modal" onclick="closeCreateNote()"></i>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="note-type-selector">
+                        <button class="type-btn active" data-type="text" onclick="selectNoteType('text')">
+                            <i class="fas fa-font"></i> 文字笔记
+                        </button>
+                        <button class="type-btn" data-type="image" onclick="selectNoteType('image')">
+                            <i class="fas fa-image"></i> 图片笔记
+                        </button>
+                        <button class="type-btn" data-type="mixed" onclick="selectNoteType('mixed')">
+                            <i class="fas fa-photo-video"></i> 图文混合
+                        </button>
+                    </div>
+
+                    <div class="note-form">
+                        <input type="text" id="note-title" placeholder="笔记标题（可选）" class="note-title">
+
+                        <div id="text-editor" class="editor active">
+                            <textarea id="note-content" placeholder="分享你的灵感想法..."></textarea>
+                            <div class="editor-tools">
+                                <button onclick="formatText('bold')"><i class="fas fa-bold"></i></button>
+                                <button onclick="formatText('italic')"><i class="fas fa-italic"></i></button>
+                                <button onclick="formatText('underline')"><i class="fas fa-underline"></i></button>
+                                <button onclick="insertEmoji()"><i class="fas fa-smile"></i></button>
+                                <button onclick="addTag()"><i class="fas fa-tag"></i></button>
+                            </div>
+                        </div>
+
+                        <div id="image-uploader" class="editor">
+                            <div class="upload-area" onclick="document.getElementById('image-input').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>点击上传图片或拖拽到此区域</p>
+                                <span>支持 JPG, PNG 格式，最大 50MB</span>
+                            </div>
+                            <input type="file" id="image-input" accept="image/*" multiple style="display: none;" onchange="handleImageUpload(event)">
+
+                            <div class="uploaded-images" id="uploaded-images">
+                                <!-- 上传的图片会在这里显示 -->
+                            </div>
+
+                            <textarea id="image-caption" placeholder="添加图片描述..." class="image-caption"></textarea>
+                        </div>
+
+                        <div id="mixed-editor" class="editor">
+                            <div class="mixed-editor-container">
+                                <!-- 图文混合编辑器 -->
+                            </div>
+                        </div>
+
+                        <div class="note-tags">
+                            <label>添加标签：</label>
+                            <div class="tags-input">
+                                <div class="selected-tags" id="selected-tags">
+                                    <!-- 已选标签 -->
+                                </div>
+                                <input type="text" id="tag-input" placeholder="输入标签并按回车添加" onkeydown="addTagOnEnter(event)">
+                            </div>
+                            <div class="suggested-tags" id="suggested-tags">
+                                <span onclick="addSuggestedTag('设计灵感')">设计灵感</span>
+                                <span onclick="addSuggestedTag('编程学习')">编程学习</span>
+                                <span onclick="addSuggestedTag('旅行计划')">旅行计划</span>
+                                <span onclick="addSuggestedTag('健身打卡')">健身打卡</span>
+                            </div>
+                        </div>
+
+                        <div class="note-meta">
+                            <div class="meta-item">
+                                <label><i class="fas fa-clock"></i> 预计耗时：</label>
+                                <select id="time-estimate">
+                                    <option value="">选择时间</option>
+                                    <option value="1h">1小时以内</option>
+                                    <option value="2-4h">2-4小时</option>
+                                    <option value="1d">1天</option>
+                                    <option value="1w">1周</option>
+                                    <option value="1m">1个月</option>
+                                </select>
+                            </div>
+                            <div class="meta-item">
+                                <label><i class="fas fa-coins"></i> 预算：</label>
+                                <select id="budget-estimate">
+                                    <option value="">选择预算</option>
+                                    <option value="free">免费</option>
+                                    <option value="low">低（100元内）</option>
+                                    <option value="medium">中（100-500元）</option>
+                                    <option value="high">高（500元以上）</option>
+                                </select>
+                            </div>
+                            <div class="meta-item">
+                                <label><i class="fas fa-signal"></i> 难度：</label>
+                                <select id="difficulty-level">
+                                    <option value="">选择难度</option>
+                                    <option value="easy">简单</option>
+                                    <option value="medium">中等</option>
+                                    <option value="hard">困难</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="note-privacy">
+                            <label>可见性：</label>
+                            <div class="privacy-options">
+                                <label>
+                                    <input type="radio" name="privacy" value="public" checked>
+                                    <i class="fas fa-globe"></i> 公开
+                                </label>
+                                <label>
+                                    <input type="radio" name="privacy" value="followers">
+                                    <i class="fas fa-user-friends"></i> 仅关注者
+                                </label>
+                                <label>
+                                    <input type="radio" name="privacy" value="private">
+                                    <i class="fas fa-lock"></i> 私密
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="ai-assistance">
+                            <button class="ai-help-btn" onclick="requestAIHelp()">
+                                <i class="fas fa-robot"></i> AI助手优化建议
+                            </button>
+                            <div class="ai-suggestion" id="ai-suggestion">
+                                <!-- AI建议会显示在这里 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" onclick="closeCreateNote()">取消</button>
+                    <button class="btn-primary" onclick="publishNote()">发布笔记</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部播放栏（模拟） -->
+        <div class="now-playing">
+            <div class="now-playing-info">
+                <i class="fas fa-music"></i>
+                <div class="track-info">
+                    <strong>灵感工作模式</strong>
+                    <span>专注音乐 · 深度思考</span>
+                </div>
+            </div>
+            <div class="player-controls">
+                <button><i class="fas fa-step-backward"></i></button>
+                <button><i class="fas fa-play"></i></button>
+                <button><i class="fas fa-step-forward"></i></button>
+            </div>
+            <div class="volume-control">
+                <i class="fas fa-volume-up"></i>
+                <input type="range" min="0" max="100" value="70" class="volume-slider">
+            </div>
+        </div>
+    </div>
+
+    <!-- 浮动创建按钮 -->
+    <button class="floating-create-btn" onclick="openCreateNote()">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <!-- 消息提示 -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+    <script src="ai-assistant.js"></script>
+    <script src="social-interaction.js"></script>
+    <script src="notes-manager.js"></script>
+</body>
+
+</html>
